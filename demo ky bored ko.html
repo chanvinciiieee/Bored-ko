@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenny - Personal App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .screen {
+            width: 100%;
+            height: 100%;
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Animated Background */
+        .bg-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8d5f2 0%, #dac4f0 25%, #c4b5e8 50%, #b5d4f5 100%);
+            overflow: hidden;
+        }
+
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bg-shape-1 {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #b5c9f5, #9fb8f0);
+            bottom: -200px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-shape-2 {
+            width: 800px;
+            height: 800px;
+            background: linear-gradient(135deg, #aed9f5, #89c4f0);
+            top: -300px;
+            right: 20%;
+            animation-delay: 3s;
+        }
+
+        .bg-shape-3 {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #dac4f0, #c8b3e6);
+            top: 50%;
+            left: -100px;
+            animation-delay: 6s;
+        }
+
+        .checkered-pattern {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-image: 
+                linear-gradient(45deg, rgba(137, 196, 240, 0.3) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(137, 196, 240, 0.3) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(137, 196, 240, 0.3) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(137, 196, 240, 0.3) 75%);
+            background-size: 60px 60px;
+            background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            33% {
+                transform: translate(30px, -30px);
+            }
+            66% {
+                transform: translate(-20px, 20px);
+            }
+        }
+
+        .card {
+            background: rgba(200, 200, 230, 0.5);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            width: 90%;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: #1e3a5f;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.5);
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #f5f5f5;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 0px rgba(100, 100, 150, 0.3);
+        }
+
+        /* User Selection */
+        .user-selection {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-bottom: 40px;
+        }
+
+        .user-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .user-option:hover {
+            transform: scale(1.1);
+        }
+
+        .user-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4f1f9, #a8d8ea);
+            border: 6px solid rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+            margin-bottom: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .user-option:hover .user-avatar {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-name {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #f5f5f5;
+            text-shadow: 2px 2px 0px rgba(100, 100, 150, 0.3);
+        }
+
+        .neither-btn {
+            background: rgba(255, 255, 255, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            padding: 15px 50px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #f5f5f5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 0px rgba(100, 100, 150, 0.3);
+        }
+
+        .neither-btn:hover {
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Password Screen */
+        .password-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .single-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4f1f9, #a8d8ea);
+            border: 6px solid rgba(255, 255, 255, 0.6);
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .single-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 30px;
+        }
+
+        .password-input {
+            width: 100%;
+            padding: 18px 50px 18px 20px;
+            font-size: 18px;
+            font-family: 'Poppins', sans-serif;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .password-input:focus {
+            border-color: #89c4f0;
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(137, 196, 240, 0.3);
+        }
+
+        .password-input::placeholder {
+            color: #999;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: #333;
+        }
+
+        .enter-btn {
+            background: linear-gradient(135deg, #7fa8d6, #5d8fc0);
+            border: none;
+            border-radius: 20px;
+            padding: 15px 60px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #89b4e0, #6a9acf);
+        }
+
+        .enter-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+        }
+
+        /* Unauthorized Screen */
+        .unauthorized-content {
+            text-align: center;
+        }
+
+        .oops-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.5);
+        }
+
+        .unauthorized-text {
+            font-size: 32px;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.3);
+        }
+
+        .unauthorized-message {
+            font-size: 18px;
+            color: #f5f5f5;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 0px rgba(100, 100, 150, 0.3);
+        }
+
+        .capybara {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Dashboard Screen */
+        .dashboard-bg {
+            background: linear-gradient(180deg, #d4e7f7 0%, #f0d9ea 50%, #f5e6d3 100%);
+        }
+
+        .dashboard-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .home-badge {
+            background: white;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn, .signout-btn {
+            background: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+        }
+
+        .back-btn:hover, .signout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 120px 20px 40px;
+            gap: 30px;
+        }
+
+        .welcome-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 64px;
+            font-weight: 700;
+            color: #4a5568;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .dashboard-subtitle {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 36px;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+
+        /* Calendar Widget */
+        .calendar-widget {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .calendar-header {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #4a5568;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .event-item {
+            background: linear-gradient(135deg, #ffeef8, #ffe8f0);
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .event-item:hover {
+            transform: translateX(5px);
+        }
+
+        .event-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .event-date {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 3px;
+        }
+
+        .countdown {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .options-container {
+            display: flex;
+            gap: 80px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .option-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .option-item:hover {
+            transform: scale(1.1);
+        }
+
+        .option-circle {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 255, 0.7));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .option-item:hover .option-circle {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .option-icon {
+            width: 120px;
+            height: 120px;
+        }
+
+        .option-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        /* Gallery Screen */
+        .gallery-screen {
+            background: linear-gradient(180deg, #d4e7f7 0%, #e8ddf5 50%, #f5e6d3 100%);
+        }
+
+        .gallery-container {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 100px 20px 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .gallery-content {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .gallery-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 56px;
+            font-weight: 700;
+            color: #1e3a5f;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.7);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Phone Album Cards */
+        .albums-container {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .album-card {
+            width: 400px;
+            height: 600px;
+            background: linear-gradient(180deg, rgba(190, 180, 210, 0.6), rgba(200, 190, 220, 0.5));
+            backdrop-filter: blur(25px);
+            border-radius: 60px;
+            padding: 50px 35px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .album-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 35px 80px rgba(0, 0, 0, 0.3);
+        }
+
+        .album-year {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 72px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.95);
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            letter-spacing: 3px;
+            z-index: 2;
+        }
+
+        .album-preview {
+            position: absolute;
+            width: 300px;
+            height: 450px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 40px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .album-small-preview {
+            position: absolute;
+            width: 220px;
+            height: 350px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 35px;
+            bottom: -50px;
+            right: -80px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Photo Detail View */
+        .photo-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .photo-card video {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .photo-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .photo-date {
+            font-size: 14px;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #a0aec0;
+        }
+
+        .empty-state-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+
+        .empty-state-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 500;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(231, 76, 60, 0.9);
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .photo-card:hover .delete-btn {
+            display: flex;
+        }
+
+        .delete-btn:hover {
+            background: rgba(192, 57, 43, 1);
+            transform: scale(1.1);
+        }
+
+        /* Mail System */
+        .mail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto 60px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .mail-envelope {
+            background: linear-gradient(135deg, #f5deb3, #f4d4a0);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            position: relative;
+            aspect-ratio: 1.4;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .mail-envelope:hover {
+            transform: translateY(-5px) rotate(-2deg);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .mail-stamp {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #ff8a8a, #ff6b6b);
+            border-radius: 4px;
+            border: 2px dashed rgba(255, 255, 255, 0.6);
+        }
+
+        .mail-bow {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+        }
+
+        .mail-lines {
+            width: 80%;
+            height: 3px;
+            background: rgba(0, 0, 0, 0.15);
+            margin: 4px 0;
+            border-radius: 2px;
+        }
+
+        .write-message-section {
+            position: fixed;
+            right: 50px;
+            bottom: 50px;
+            z-index: 50;
+        }
+
+        .write-btn-large {
+            background: white;
+            border: none;
+            padding: 25px 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .write-btn-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .write-icon {
+            width: 60px;
+            height: 60px;
+        }
+
+        .write-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+            white-space: nowrap;
+        }
+
+        /* Letter Writing Screen */
+        .letter-writing {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .letter-paper {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            min-height: 500px;
+        }
+
+        .letter-input {
+            width: 100%;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            color: #2d3748;
+        }
+
+        .letter-textarea {
+            width: 100%;
+            min-height: 300px;
+            border: none;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            resize: vertical;
+            padding: 20px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            color: #2d3748;
+        }
+
+        .send-letter-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 25px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            margin-top: 30px;
+            display: block;
+            margin-left: auto;
+        }
+
+        .send-letter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Letter Reading Screen */
+        .letter-view {
+            padding: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .letter-full {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .letter-from {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .letter-to {
+            font-size: 16px;
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .letter-body {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            line-height: 1.9;
+            color: #2d3748;
+            white-space: pre-wrap;
+            margin-bottom: 30px;
+        }
+
+        .letter-date-display {
+            text-align: right;
+            font-size: 14px;
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .delete-letter-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-top: 15px;
+        }
+
+        .delete-letter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 50px;
+            cursor: pointer;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+
+        .hidden-input {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .card {
+                padding: 40px 30px;
+            }
+
+            .title, .gallery-title {
+                font-size: 40px;
+            }
+
+            .user-selection {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .user-avatar {
+                width: 140px;
+                height: 140px;
+            }
+
+            .options-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .option-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .option-icon {
+                width: 90px;
+                height: 90px;
+            }
+
+            .welcome-title {
+                font-size: 48px;
+            }
+
+            .dashboard-subtitle {
+                font-size: 28px;
+            }
+
+            .album-card {
+                width: 320px;
+                height: 500px;
+            }
+
+            .album-year {
+                font-size: 56px;
+            }
+
+            .mail-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .write-message-section {
+                right: 20px;
+                bottom: 20px;
+            }
+
+            .write-btn-large {
+                padding: 20px 30px;
+            }
+
+            .write-icon {
+                width: 45px;
+                height: 45px;
+            }
+
+            .write-text {
+                font-size: 14px;
+            }
+
+            .photo-detail-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 15px;
+            }
+
+            .photo-card img, .photo-card video {
+                height: 180px;
+            }
+
+            .letter-paper {
+                padding: 30px;
+            }
+
+            .letter-full {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- User Selection Screen -->
+    <div id="userSelectionScreen" class="screen active">
+        <div class="bg-container">
+            <div class="bg-shape bg-shape-1"></div>
+            <div class="bg-shape bg-shape-2"></div>
+            <div class="bg-shape bg-shape-3"></div>
+            <div class="checkered-pattern"></div>
+        </div>
+        <div class="card">
+            <h1 class="title">WHO ARE YOU?</h1>
+            <div class="user-selection">
+                <div class="user-option" onclick="selectUser('kent')">
+                    <div class="user-avatar">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="100" r="80" fill="#f5d5b8"/>
+                            <ellipse cx="100" cy="120" rx="60" ry="50" fill="#f5d5b8"/>
+                            <path d="M 40 80 Q 40 40 80 40 Q 100 30 120 40 Q 160 40 160 80 L 150 90 Q 140 70 120 70 Q 100 65 80 70 Q 60 70 50 90 Z" fill="#2d2d2d"/>
+                            <circle cx="75" cy="95" r="15" fill="white"/>
+                            <circle cx="125" cy="95" r="15" fill="white"/>
+                            <circle cx="78" cy="95" r="8" fill="#000"/>
+                            <circle cx="128" cy="95" r="8" fill="#000"/>
+                            <circle cx="80" cy="92" r="3" fill="white"/>
+                            <circle cx="130" cy="92" r="3" fill="white"/>
+                            <path d="M 80 115 Q 100 125 120 115" stroke="#ff9999" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="user-name">KENT</div>
+                </div>
+                <div class="user-option" onclick="selectUser('hanna')">
+                    <div class="user-avatar">
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="100" cy="100" r="80" fill="#f5d5b8"/>
+                            <ellipse cx="100" cy="120" rx="60" ry="50" fill="#f5d5b8"/>
+                            <path d="M 35 75 Q 35 35 75 35 Q 100 25 125 35 Q 165 35 165 75 L 160 95 Q 150 65 125 60 Q 100 55 75 60 Q 50 65 40 95 Z" fill="#2d2d2d"/>
+                            <circle cx="75" cy="95" r="18" fill="none" stroke="#333" stroke-width="3"/>
+                            <circle cx="125" cy="95" r="18" fill="none" stroke="#333" stroke-width="3"/>
+                            <line x1="93" y1="95" x2="107" y2="95" stroke="#333" stroke-width="3"/>
+                            <circle cx="75" cy="95" r="8" fill="#000"/>
+                            <circle cx="125" cy="95" r="8" fill="#000"/>
+                            <circle cx="77" cy="92" r="3" fill="white"/>
+                            <circle cx="127" cy="92" r="3" fill="white"/>
+                            <path d="M 80 115 Q 100 125 120 115" stroke="#ff9999" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="user-name">HANNA</div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <button class="neither-btn" onclick="showUnauthorized()">Neither</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kent Password Screen -->
+    <div id="kentPasswordScreen" class="screen">
+        <div class="bg-container">
+            <div class="bg-shape bg-shape-1"></div>
+            <div class="bg-shape bg-shape-2"></div>
+            <div class="bg-shape bg-shape-3"></div>
+            <div class="checkered-pattern"></div>
+        </div>
+        <div class="card">
+            <h1 class="title">WHO ARE YOU?</h1>
+            <div class="password-container">
+                <div class="single-avatar">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="80" fill="#f5d5b8"/>
+                        <ellipse cx="100" cy="120" rx="60" ry="50" fill="#f5d5b8"/>
+                        <path d="M 40 80 Q 40 40 80 40 Q 100 30 120 40 Q 160 40 160 80 L 150 90 Q 140 70 120 70 Q 100 65 80 70 Q 60 70 50 90 Z" fill="#2d2d2d"/>
+                        <circle cx="75" cy="95" r="15" fill="white"/>
+                        <circle cx="125" cy="95" r="15" fill="white"/>
+                        <circle cx="78" cy="95" r="8" fill="#000"/>
+                        <circle cx="128" cy="95" r="8" fill="#000"/>
+                        <circle cx="80" cy="92" r="3" fill="white"/>
+                        <circle cx="130" cy="92" r="3" fill="white"/>
+                        <path d="M 80 115 Q 100 125 120 115" stroke="#ff9999" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 class="subtitle">Enter passcode</h2>
+                <div class="password-input-wrapper">
+                    <input type="password" id="kentPassword" class="password-input" placeholder="Password">
+                    <button class="toggle-password" onclick="togglePassword('kentPassword')">👁️</button>
+                </div>
+                <button class="enter-btn" onclick="verifyPassword('kent')">ENTER</button>
+                <div id="kentError" class="error-message">Incorrect password</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hanna Password Screen -->
+    <div id="hannaPasswordScreen" class="screen">
+        <div class="bg-container">
+            <div class="bg-shape bg-shape-1"></div>
+            <div class="bg-shape bg-shape-2"></div>
+            <div class="bg-shape bg-shape-3"></div>
+            <div class="checkered-pattern"></div>
+        </div>
+        <div class="card">
+            <h1 class="title">WHO ARE YOU?</h1>
+            <div class="password-container">
+                <div class="single-avatar">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="80" fill="#f5d5b8"/>
+                        <ellipse cx="100" cy="120" rx="60" ry="50" fill="#f5d5b8"/>
+                        <path d="M 35 75 Q 35 35 75 35 Q 100 25 125 35 Q 165 35 165 75 L 160 95 Q 150 65 125 60 Q 100 55 75 60 Q 50 65 40 95 Z" fill="#2d2d2d"/>
+                        <circle cx="75" cy="95" r="18" fill="none" stroke="#333" stroke-width="3"/>
+                        <circle cx="125" cy="95" r="18" fill="none" stroke="#333" stroke-width="3"/>
+                        <line x1="93" y1="95" x2="107" y2="95" stroke="#333" stroke-width="3"/>
+                        <circle cx="75" cy="95" r="8" fill="#000"/>
+                        <circle cx="125" cy="95" r="8" fill="#000"/>
+                        <circle cx="77" cy="92" r="3" fill="white"/>
+                        <circle cx="127" cy="92" r="3" fill="white"/>
+                        <path d="M 80 115 Q 100 125 120 115" stroke="#ff9999" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h2 class="subtitle">Enter passcode</h2>
+                <div class="password-input-wrapper">
+                    <input type="password" id="hannaPassword" class="password-input" placeholder="Password">
+                    <button class="toggle-password" onclick="togglePassword('hannaPassword')">👁️</button>
+                </div>
+                <button class="enter-btn" onclick="verifyPassword('hanna')">ENTER</button>
+                <div id="hannaError" class="error-message">Incorrect password</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Unauthorized Screen -->
+    <div id="unauthorizedScreen" class="screen">
+        <div class="bg-container">
+            <div class="bg-shape bg-shape-1"></div>
+            <div class="bg-shape bg-shape-2"></div>
+            <div class="bg-shape bg-shape-3"></div>
+            <div class="checkered-pattern"></div>
+        </div>
+        <div class="card">
+            <div class="unauthorized-content">
+                <h1 class="oops-title">OOPS!</h1>
+                <h2 class="unauthorized-text">Unauthorized access detected</h2>
+                <p class="unauthorized-message">
+                    You are not a registered user. Why are you here?<br>
+                    Due to privacy and security restrictions, access is<br>
+                    denied. Please contact the registered user for<br>
+                    authorization.
+                </p>
+                <div class="capybara">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <ellipse cx="100" cy="130" rx="70" ry="50" fill="#d4a574"/>
+                        <ellipse cx="100" cy="100" rx="60" ry="55" fill="#d4a574"/>
+                        <circle cx="100" cy="85" r="50" fill="#d4a574"/>
+                        <ellipse cx="70" cy="60" rx="15" ry="20" fill="#d4a574"/>
+                        <ellipse cx="130" cy="60" rx="15" ry="20" fill="#d4a574"/>
+                        <line x1="75" y1="85" x2="85" y2="95" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="85" y1="85" x2="75" y2="95" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="115" y1="85" x2="125" y2="95" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="125" y1="85" x2="115" y2="95" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="65" y1="75" x2="90" y2="80" stroke="#8b6f47" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="135" y1="75" x2="110" y2="80" stroke="#8b6f47" stroke-width="3" stroke-linecap="round"/>
+                        <ellipse cx="100" cy="105" rx="8" ry="6" fill="#8b6f47"/>
+                        <path d="M 85 120 Q 100 115 115 120" stroke="#000" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="100" cy="135" rx="40" ry="30" fill="#e8d5b8"/>
+                        <ellipse cx="55" cy="120" rx="12" ry="25" fill="#d4a574"/>
+                        <ellipse cx="145" cy="120" rx="12" ry="25" fill="#d4a574"/>
+                    </svg>
+                </div>
+                <button class="enter-btn" style="margin-top: 30px;" onclick="goBack()">RETURN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen (Kent) -->
+    <div id="kentDashboard" class="screen">
+        <div class="bg-container dashboard-bg">
+            <div class="bg-shape bg-shape-1"></div>
+            <div class="bg-shape bg-shape-2"></div>
+        </div>
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="goBack()">BACK</button>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="dashboard-content">
+                <h1 class="welcome-title">WELCOME KENNY</h1>
+                <h2 class="dashboard-subtitle">WHAT DO YOU WANT TO DO?</h2>
+                
+                <div class="calendar-widget">
+                    <div class="calendar-header">📅 Special Events</div>
+                    <div class="events-list" id="eventsListKent"></div>
+                </div>
+
+                <div class="options-container">
+                    <div class="option-item" onclick="openPhotos()">
+                        <div class="option-circle">
+                            <svg class="option-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="20" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <rect x="55" y="20" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <rect x="10" y="55" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <rect x="55" y="55" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <circle cx="20" cy="28" r="3" fill="#333"/>
+                                <circle cx="65" cy="28" r="3" fill="#333"/>
+                                <polyline points="15,42 20,37 25,42 30,37 35,42" fill="none" stroke="#333" stroke-width="1.5"/>
+                                <polyline points="60,42 65,37 70,42 75,37 80,42" fill="none" stroke="#333" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="option-label">Photos</div>
+                    </div>
+                    <div class="option-item" onclick="openFilms()">
+                        <div class="option-circle">
+                            <svg class="option-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="#333" stroke-width="2.5"/>
+                                <circle cx="50" cy="50" r="25" fill="none" stroke="#333" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="15" fill="none" stroke="#333" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="6" fill="#333"/>
+                                <rect x="80" y="35" width="12" height="30" rx="2" fill="#333"/>
+                                <line x1="86" y1="45" x2="95" y2="40" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="86" y1="50" x2="95" y2="50" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="86" y1="55" x2="95" y2="60" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="option-label">Films</div>
+                    </div>
+                    <div class="option-item" onclick="openMails()">
+                        <div class="option-circle">
+                            <svg class="option-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 20 35 L 50 55 L 80 35 L 80 70 Q 80 75 75 75 L 25 75 Q 20 75 20 70 Z" fill="none" stroke="#333" stroke-width="2.5"/>
+                                <path d="M 20 35 L 50 55 L 80 35" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M 30 45 L 50 30 L 70 45" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="65" cy="45" r="8" fill="#ff6b6b"/>
+                            </svg>
+                        </div>
+                        <div class="option-label">Mails</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen (Hanna) -->
+    <div id="hannaDashboard" class="screen">
+        <div class="bg-container dashboard-bg">
+            <div class="bg-shape bg-shape-1"></div>
+            <div class="bg-shape bg-shape-2"></div>
+        </div>
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="goBack()">BACK</button>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="dashboard-content">
+                <h1 class="welcome-title">WELCOME HANN</h1>
+                <h2 class="dashboard-subtitle">WHAT DO YOU WANT TO DO?</h2>
+                
+                <div class="calendar-widget">
+                    <div class="calendar-header">📅 Special Events</div>
+                    <div class="events-list" id="eventsListHanna"></div>
+                </div>
+
+                <div class="options-container">
+                    <div class="option-item" onclick="openPhotos()">
+                        <div class="option-circle">
+                            <svg class="option-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="10" y="20" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <rect x="55" y="20" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <rect x="10" y="55" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <rect x="55" y="55" width="35" height="30" rx="3" fill="none" stroke="#333" stroke-width="2"/>
+                                <circle cx="20" cy="28" r="3" fill="#333"/>
+                                <circle cx="65" cy="28" r="3" fill="#333"/>
+                                <polyline points="15,42 20,37 25,42 30,37 35,42" fill="none" stroke="#333" stroke-width="1.5"/>
+                                <polyline points="60,42 65,37 70,42 75,37 80,42" fill="none" stroke="#333" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+                        <div class="option-label">Photos</div>
+                    </div>
+                    <div class="option-item" onclick="openFilms()">
+                        <div class="option-circle">
+                            <svg class="option-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="#333" stroke-width="2.5"/>
+                                <circle cx="50" cy="50" r="25" fill="none" stroke="#333" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="15" fill="none" stroke="#333" stroke-width="2"/>
+                                <circle cx="50" cy="50" r="6" fill="#333"/>
+                                <rect x="80" y="35" width="12" height="30" rx="2" fill="#333"/>
+                                <line x1="86" y1="45" x2="95" y2="40" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="86" y1="50" x2="95" y2="50" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="86" y1="55" x2="95" y2="60" stroke="#333" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="option-label">Films</div>
+                    </div>
+                    <div class="option-item" onclick="openMails()">
+                        <div class="option-circle">
+                            <svg class="option-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M 20 35 L 50 55 L 80 35 L 80 70 Q 80 75 75 75 L 25 75 Q 20 75 20 70 Z" fill="none" stroke="#333" stroke-width="2.5"/>
+                                <path d="M 20 35 L 50 55 L 80 35" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M 30 45 L 50 30 L 70 45" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="65" cy="45" r="8" fill="#ff6b6b"/>
+                            </svg>
+                        </div>
+                        <div class="option-label">Mails</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photos Albums Screen -->
+    <div id="photosScreen" class="screen gallery-screen">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="backToDashboard()">BACK</button>
+                <div class="home-badge">PHOTOS</div>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-content">
+                    <h1 class="gallery-title">PHOTOS</h1>
+                    <input type="file" id="photoUpload" class="hidden-input" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+                    <button class="upload-btn" onclick="document.getElementById('photoUpload').click()">
+                        ➕ Upload Photos
+                    </button>
+                    <div class="albums-container" id="photoAlbumsContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Detail Screen -->
+    <div id="photoDetailScreen" class="screen gallery-screen">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="backToPhotoAlbums()">BACK</button>
+                <div class="home-badge" id="photoYearBadge">2025</div>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-content">
+                    <div class="photo-detail-grid" id="photoDetailGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Films Albums Screen -->
+    <div id="filmsScreen" class="screen gallery-screen">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="backToDashboard()">BACK</button>
+                <div class="home-badge">FILMS</div>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-content">
+                    <h1 class="gallery-title">FILMS</h1>
+                    <input type="file" id="filmUpload" class="hidden-input" accept="video/*" multiple onchange="handleFilmUpload(event)">
+                    <button class="upload-btn" onclick="document.getElementById('filmUpload').click()">
+                        ➕ Upload Films
+                    </button>
+                    <div class="albums-container" id="filmAlbumsContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Film Detail Screen -->
+    <div id="filmDetailScreen" class="screen gallery-screen">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="backToFilmAlbums()">BACK</button>
+                <div class="home-badge" id="filmYearBadge">2025</div>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-content">
+                    <div class="photo-detail-grid" id="filmDetailGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mails Screen -->
+    <div id="mailsScreen" class="screen gallery-screen">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="backToDashboard()">BACK</button>
+                <div class="home-badge">MAIL</div>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="gallery-container">
+                <div class="gallery-content">
+                    <h1 class="gallery-title">MAIL</h1>
+                    <div class="mail-grid" id="mailGrid"></div>
+                </div>
+            </div>
+            <div class="write-message-section">
+                <button class="write-btn-large" onclick="openLetterWriter()">
+                    <svg class="write-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="15" y="40" width="60" height="45" rx="5" fill="#fef5e7" stroke="#333" stroke-width="2"/>
+                        <line x1="15" y1="50" x2="40" y2="50" stroke="#999" stroke-width="2"/>
+                        <line x1="15" y1="60" x2="40" y2="60" stroke="#999" stroke-width="2"/>
+                        <line x1="15" y1="70" x2="35" y2="70" stroke="#999" stroke-width="2"/>
+                        <path d="M 70 30 L 80 20 L 85 25 L 75 35 Z" fill="#333"/>
+                        <line x1="70" y1="30" x2="60" y2="40" stroke="#333" stroke-width="3"/>
+                    </svg>
+                    <div class="write-text">WRITE A MESSAGE</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Writing Screen -->
+    <div id="letterWritingScreen" class="screen gallery-screen">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="backToMails()">BACK</button>
+                <div class="home-badge">COMPOSE LETTER</div>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="letter-writing">
+                <div class="letter-paper">
+                    <input type="text" id="letterTo" class="letter-input" placeholder="To: (Recipient Name)">
+                    <textarea id="letterBody" class="letter-textarea" placeholder="Write your letter here..."></textarea>
+                    <button class="send-letter-btn" onclick="sendLetter()">📮 Send Letter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Reading Screen -->
+    <div id="letterReadingScreen" class="screen gallery-screen">
+        <div class="dashboard-container">
+            <div class="top-bar">
+                <button class="back-btn" onclick="backToMails()">BACK</button>
+                <div class="home-badge">READ LETTER</div>
+                <button class="signout-btn" onclick="signOut()">SIGN OUT</button>
+            </div>
+            <div class="letter-view" id="letterViewContainer"></div>
+        </div>
+    </div>
+
+    <!-- Modal for viewing full media -->
+    <div id="mediaModal" class="modal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <img id="modalImage" class="modal-content" style="display:none;">
+        <video id="modalVideo" class="modal-content" controls style="display:none;"></video>
+    </div>
+
+    <script>
+        // Password configuration - CHANGE THESE TO YOUR PASSWORDS
+        const passwords = {
+            kent: 'kent123',
+            hanna: 'hanna123'
+        };
+
+        let currentUser = null;
+        let selectedYear = null;
+
+        // Special events configuration - EDIT YOUR EVENTS HERE
+        const specialEvents = [
+            {
+                name: "Anniversary",
+                date: "2025-01-26", // Format: YYYY-MM-DD
+                emoji: "💑"
+            },
+            {
+                name: "Our Birthday",
+                date: "2026-07-31",
+                emoji: "🎂"
+            },
+            {
+                name: "idk hahahha",
+                date: "2026-02-27",
+                emoji: "🎉"
+            }
+        ];
+
+        // SHARED Storage keys - both users can access same data
+        const STORAGE_KEYS = {
+            photos: 'kenny_app_shared_photos',
+            films: 'kenny_app_shared_films',
+            letters: 'kenny_app_shared_letters'
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateEventCountdowns();
+            setInterval(updateEventCountdowns, 60000);
+            
+            ['kentPassword', 'hannaPassword'].forEach(id => {
+                document.getElementById(id).addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const user = id.replace('Password', '');
+                        verifyPassword(user);
+                    }
+                });
+            });
+        });
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function selectUser(user) {
+            currentUser = user;
+            if (user === 'kent') {
+                showScreen('kentPasswordScreen');
+                document.getElementById('kentPassword').value = '';
+                document.getElementById('kentError').classList.remove('show');
+            } else {
+                showScreen('hannaPasswordScreen');
+                document.getElementById('hannaPassword').value = '';
+                document.getElementById('hannaError').classList.remove('show');
+            }
+        }
+
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function verifyPassword(user) {
+            const input = document.getElementById(`${user}Password`);
+            const error = document.getElementById(`${user}Error`);
+            
+            if (input.value === passwords[user]) {
+                currentUser = user;
+                if (user === 'kent') {
+                    showScreen('kentDashboard');
+                    updateEventCountdowns();
+                } else {
+                    showScreen('hannaDashboard');
+                    updateEventCountdowns();
+                }
+            } else {
+                error.classList.add('show');
+                input.value = '';
+                setTimeout(() => {
+                    error.classList.remove('show');
+                }, 3000);
+            }
+        }
+
+        function showUnauthorized() {
+            showScreen('unauthorizedScreen');
+        }
+
+        function goBack() {
+            showScreen('userSelectionScreen');
+            currentUser = null;
+        }
+
+        function signOut() {
+            showScreen('userSelectionScreen');
+            currentUser = null;
+        }
+
+        function backToDashboard() {
+            if (currentUser === 'kent') {
+                showScreen('kentDashboard');
+            } else {
+                showScreen('hannaDashboard');
+            }
+        }
+
+        // Event Countdown Functions
+        function updateEventCountdowns() {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            const sortedEvents = specialEvents.map(event => {
+                const eventDate = new Date(event.date);
+                eventDate.setHours(0, 0, 0, 0);
+                
+                let daysUntil = Math.ceil((eventDate - today) / (1000 * 60 * 60 * 24));
+                
+                if (daysUntil < 0) {
+                    eventDate.setFullYear(eventDate.getFullYear() + 1);
+                    daysUntil = Math.ceil((eventDate - today) / (1000 * 60 * 60 * 24));
+                }
+                
+                return {
+                    ...event,
+                    daysUntil: daysUntil,
+                    displayDate: eventDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+                };
+            }).sort((a, b) => a.daysUntil - b.daysUntil);
+
+            renderEventsList('eventsListKent', sortedEvents);
+            renderEventsList('eventsListHanna', sortedEvents);
+        }
+
+        function renderEventsList(containerId, events) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            container.innerHTML = events.map(event => `
+                <div class="event-item">
+                    <div>
+                        <div class="event-name">${event.emoji} ${event.name}</div>
+                        <div class="event-date">${event.displayDate}</div>
+                    </div>
+                    <div class="countdown">
+                        ${event.daysUntil === 0 ? 'Today!' : 
+                          event.daysUntil === 1 ? 'Tomorrow' : 
+                          `${event.daysUntil} days`}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Photos Functions
+        function openPhotos() {
+            showScreen('photosScreen');
+            loadPhotoAlbums();
+        }
+
+        function loadPhotoAlbums() {
+            const photos = getStoredMedia(STORAGE_KEYS.photos);
+            const container = document.getElementById('photoAlbumsContainer');
+            
+            if (photos.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📷</div>
+                        <div class="empty-state-text">No photos yet. Upload your first photo!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const photosByYear = {};
+            photos.forEach(photo => {
+                const year = new Date(photo.uploadDate).getFullYear();
+                if (!photosByYear[year]) {
+                    photosByYear[year] = [];
+                }
+                photosByYear[year].push(photo);
+            });
+
+            const years = Object.keys(photosByYear).sort((a, b) => b - a);
+
+            container.innerHTML = years.map(year => `
+                <div class="album-card" onclick="openPhotoYear(${year})">
+                    <div class="album-preview"></div>
+                    <div class="album-small-preview"></div>
+                    <div class="album-year">${year}</div>
+                </div>
+            `).join('');
+        }
+
+        function openPhotoYear(year) {
+            selectedYear = year;
+            document.getElementById('photoYearBadge').textContent = year;
+            const photos = getStoredMedia(STORAGE_KEYS.photos).filter(p => 
+                new Date(p.uploadDate).getFullYear() === year
+            );
+            
+            const container = document.getElementById('photoDetailGrid');
+            container.innerHTML = photos.map(photo => `
+                <div class="photo-card">
+                    <img src="${photo.url}" alt="Photo from ${year}" onclick="openModal('${photo.url}', 'photo')">
+                    <div class="photo-info">
+                        <div class="photo-date">${new Date(photo.uploadDate).toLocaleDateString()}</div>
+                    </div>
+                    <button class="delete-btn" onclick="event.stopPropagation(); deleteMedia('${photo.id}', 'photo')">&times;</button>
+                </div>
+            `).join('');
+            
+            showScreen('photoDetailScreen');
+        }
+
+        function backToPhotoAlbums() {
+            showScreen('photosScreen');
+            loadPhotoAlbums();
+        }
+
+        function handlePhotoUpload(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+
+            const photos = getStoredMedia(STORAGE_KEYS.photos);
+            let processed = 0;
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photo = {
+                        id: 'photo_' + Date.now() + '_' + Math.random(),
+                        url: e.target.result,
+                        uploadDate: new Date().toISOString(),
+                        filename: file.name,
+                        uploadedBy: currentUser
+                    };
+                    photos.push(photo);
+                    saveStoredMedia(STORAGE_KEYS.photos, photos);
+                    processed++;
+                    if (processed === files.length) {
+                        loadPhotoAlbums();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            event.target.value = '';
+        }
+
+        // Films Functions
+        function openFilms() {
+            showScreen('filmsScreen');
+            loadFilmAlbums();
+        }
+
+        function loadFilmAlbums() {
+            const films = getStoredMedia(STORAGE_KEYS.films);
+            const container = document.getElementById('filmAlbumsContainer');
+            
+            if (films.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🎬</div>
+                        <div class="empty-state-text">No films yet. Upload your first video!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const filmsByYear = {};
+            films.forEach(film => {
+                const year = new Date(film.uploadDate).getFullYear();
+                if (!filmsByYear[year]) {
+                    filmsByYear[year] = [];
+                }
+                filmsByYear[year].push(film);
+            });
+
+            const years = Object.keys(filmsByYear).sort((a, b) => b - a);
+
+            container.innerHTML = years.map(year => `
+                <div class="album-card" onclick="openFilmYear(${year})">
+                    <div class="album-preview"></div>
+                    <div class="album-small-preview"></div>
+                    <div class="album-year">${year}</div>
+                </div>
+            `).join('');
+        }
+
+        function openFilmYear(year) {
+            selectedYear = year;
+            document.getElementById('filmYearBadge').textContent = year;
+            const films = getStoredMedia(STORAGE_KEYS.films).filter(f => 
+                new Date(f.uploadDate).getFullYear() === year
+            );
+            
+            const container = document.getElementById('filmDetailGrid');
+            container.innerHTML = films.map(film => `
+                <div class="photo-card">
+                    <video src="${film.url}" onclick="openModal('${film.url}', 'video')"></video>
+                    <div class="photo-info">
+                        <div class="photo-date">${new Date(film.uploadDate).toLocaleDateString()}</div>
+                    </div>
+                    <button class="delete-btn" onclick="event.stopPropagation(); deleteMedia('${film.id}', 'video')">&times;</button>
+                </div>
+            `).join('');
+            
+            showScreen('filmDetailScreen');
+        }
+
+        function backToFilmAlbums() {
+            showScreen('filmsScreen');
+            loadFilmAlbums();
+        }
+
+        function handleFilmUpload(event) {
+            const files = event.target.files;
+            if (files.length === 0) return;
+
+            const films = getStoredMedia(STORAGE_KEYS.films);
+            let processed = 0;
+            
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const film = {
+                        id: 'film_' + Date.now() + '_' + Math.random(),
+                        url: e.target.result,
+                        uploadDate: new Date().toISOString(),
+                        filename: file.name,
+                        uploadedBy: currentUser
+                    };
+                    films.push(film);
+                    saveStoredMedia(STORAGE_KEYS.films, films);
+                    processed++;
+                    if (processed === files.length) {
+                        loadFilmAlbums();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+
+            event.target.value = '';
+        }
+
+        function deleteMedia(id, type) {
+            if (!confirm('Are you sure you want to delete this?')) return;
+            
+            const key = type === 'photo' ? STORAGE_KEYS.photos : STORAGE_KEYS.films;
+            let mediaItems = getStoredMedia(key);
+            mediaItems = mediaItems.filter(item => item.id !== id);
+            saveStoredMedia(key, mediaItems);
+
+            if (type === 'photo') {
+                openPhotoYear(selectedYear);
+            } else {
+                openFilmYear(selectedYear);
+            }
+        }
+
+        // Mail Functions
+        function openMails() {
+            showScreen('mailsScreen');
+            loadMails();
+        }
+
+        function loadMails() {
+            const letters = getStoredMedia(STORAGE_KEYS.letters);
+            const container = document.getElementById('mailGrid');
+
+            if (letters.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <div class="empty-state-icon">✉️</div>
+                        <div class="empty-state-text">No letters yet. Write your first message!</div>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort by date, newest first
+            const sortedLetters = [...letters].sort((a, b) => 
+                new Date(b.date) - new Date(a.date)
+            );
+
+            container.innerHTML = sortedLetters.map(letter => `
+                <div class="mail-envelope" onclick="readLetter('${letter.id}')">
+                    <div class="mail-stamp"></div>
+                    <svg class="mail-bow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M 30 50 Q 50 30 70 50 Q 50 70 30 50" fill="none" stroke="#8b7355" stroke-width="2"/>
+                        <circle cx="30" cy="50" r="8" fill="#8b7355"/>
+                        <circle cx="70" cy="50" r="8" fill="#8b7355"/>
+                        <ellipse cx="50" cy="50" rx="12" ry="8" fill="#8b7355"/>
+                    </svg>
+                    <div class="mail-lines"></div>
+                    <div class="mail-lines"></div>
+                </div>
+            `).join('');
+        }
+
+        function openLetterWriter() {
+            document.getElementById('letterTo').value = '';
+            document.getElementById('letterBody').value = '';
+            showScreen('letterWritingScreen');
+        }
+
+        function sendLetter() {
+            const to = document.getElementById('letterTo').value.trim();
+            const body = document.getElementById('letterBody').value.trim();
+
+            if (!to || !body) {
+                alert('Please fill in both recipient and message!');
+                return;
+            }
+
+            const letters = getStoredMedia(STORAGE_KEYS.letters);
+            const letter = {
+                id: 'letter_' + Date.now() + '_' + Math.random(),
+                from: currentUser === 'kent' ? 'Kenny' : 'Hanna',
+                author: currentUser, // Store who wrote it (kent or hanna)
+                to: to,
+                body: body,
+                date: new Date().toISOString()
+            };
+
+            letters.push(letter);
+            saveStoredMedia(STORAGE_KEYS.letters, letters);
+
+            alert('Letter sent! 💌');
+            backToMails();
+        }
+
+        function readLetter(letterId) {
+            const letters = getStoredMedia(STORAGE_KEYS.letters);
+            const letter = letters.find(l => l.id === letterId);
+
+            if (!letter) return;
+
+            console.log('Reading letter:', letter);
+            console.log('Current user:', currentUser);
+
+            // Check if current user is the author
+            // Handle legacy letters without author field by checking the "from" field
+            let isAuthor = false;
+            if (letter.author) {
+                // New letters with author field
+                isAuthor = letter.author === currentUser;
+                console.log('Author check (new):', letter.author, '===', currentUser, '=', isAuthor);
+            } else {
+                // Legacy letters - check by display name
+                const currentUserDisplayName = currentUser === 'kent' ? 'Kenny' : 'Hanna';
+                isAuthor = letter.from === currentUserDisplayName;
+                console.log('Author check (legacy):', letter.from, '===', currentUserDisplayName, '=', isAuthor);
+            }
+
+            const deleteButtonHTML = isAuthor 
+                ? `<button class="delete-letter-btn" onclick="deleteLetter('${letter.id.replace(/'/g, "\\'")}')">Delete Letter</button>`
+                : '';
+
+            const container = document.getElementById('letterViewContainer');
+            container.innerHTML = `
+                <div class="letter-full">
+                    <div class="letter-from">From: ${letter.from}</div>
+                    <div class="letter-to">To: ${letter.to}</div>
+                    <div class="letter-body">${letter.body}</div>
+                    <div class="letter-date-display">${new Date(letter.date).toLocaleDateString('en-US', { 
+                        year: 'numeric', 
+                        month: 'long', 
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })}</div>
+                    ${deleteButtonHTML}
+                </div>
+            `;
+
+            console.log('Delete button HTML:', deleteButtonHTML);
+            showScreen('letterReadingScreen');
+        }
+
+        function deleteLetter(letterId) {
+            console.log('Delete letter called with ID:', letterId);
+            console.log('Current user:', currentUser);
+            
+            const letters = getStoredMedia(STORAGE_KEYS.letters);
+            const letter = letters.find(l => l.id === letterId);
+            
+            console.log('Letter found:', letter);
+            
+            if (!letter) {
+                alert('Letter not found!');
+                return;
+            }
+            
+            // Check if current user is the author
+            // Handle legacy letters without author field
+            let isAuthor = false;
+            if (letter.author) {
+                // New letters with author field
+                isAuthor = letter.author === currentUser;
+                console.log('Checking author field:', letter.author, '===', currentUser, '=', isAuthor);
+            } else {
+                // Legacy letters - check by display name
+                const currentUserDisplayName = currentUser === 'kent' ? 'Kenny' : 'Hanna';
+                isAuthor = letter.from === currentUserDisplayName;
+                console.log('Checking legacy letter from:', letter.from, '===', currentUserDisplayName, '=', isAuthor);
+            }
+            
+            if (!isAuthor) {
+                alert('You can only delete letters you wrote!');
+                return;
+            }
+            
+            if (!confirm('Are you sure you want to delete this letter? This cannot be undone.')) {
+                console.log('User cancelled deletion');
+                return;
+            }
+
+            const updatedLetters = letters.filter(l => l.id !== letterId);
+            saveStoredMedia(STORAGE_KEYS.letters, updatedLetters);
+
+            console.log('Letter deleted successfully');
+            alert('Letter deleted successfully.');
+            backToMails();
+        }
+
+        function backToMails() {
+            showScreen('mailsScreen');
+            loadMails();
+        }
+
+        // Modal Functions
+        function openModal(url, type) {
+            const modal = document.getElementById('mediaModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalVideo = document.getElementById('modalVideo');
+
+            if (type === 'photo') {
+                modalImage.src = url;
+                modalImage.style.display = 'block';
+                modalVideo.style.display = 'none';
+                modalVideo.pause();
+            } else {
+                modalVideo.src = url;
+                modalVideo.style.display = 'block';
+                modalImage.style.display = 'none';
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('mediaModal');
+            const modalVideo = document.getElementById('modalVideo');
+            modalVideo.pause();
+            modalVideo.src = '';
+            modal.classList.remove('active');
+        }
+
+        // Storage Functions - SHARED between users
+        function getStoredMedia(key) {
+            try {
+                const stored = localStorage.getItem(key);
+                return stored ? JSON.parse(stored) : [];
+            } catch (e) {
+                console.error('Error loading from storage:', e);
+                return [];
+            }
+        }
+
+        function saveStoredMedia(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+            } catch (e) {
+                console.error('Error saving to storage:', e);
+                if (e.name === 'QuotaExceededError') {
+                    alert('Storage limit reached. Please delete some items to free up space.');
+                } else {
+                    alert('Error saving data. Please try again.');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
